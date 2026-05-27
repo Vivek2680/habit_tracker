@@ -11,5 +11,7 @@ class Habit:
 
             self.habits = Habits
             self.category = category
-            self.streak = 0
-            self.completed_today = False
+            # self.streak = 0
+            # self.completed_today = False
+        def __repr__(self):
+              return f"<Habit: {self.habits}, {self.category} >"

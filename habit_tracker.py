@@ -73,49 +73,34 @@ def weekly_summary(habit_tracker_file_path):
     try:
 
         with open(habit_tracker_file_path, "r") as f:
-
             lines = f.readlines()
 
             if not lines:
-
                 print("No habits tracked yet.")
-
                 return
 
             total_habits = 0
-
             category_count = {}
 
             for line in lines:
-
                 line = line.strip()
-
                 if not line:
-
                     continue
-
                 habit_name, category = line.split(",")
-
                 total_habits += 1
-
                 if category in category_count:
-
                     category_count[category] += 1
-
                 else:
-
                     category_count[category] = 1
-
+            
             print(f"\n✅ Total Habits Tracked: {total_habits}")
-
             print("\n📂 Habits By Category:")
 
             for category, count in category_count.items():
-
                 print(f"{category}: {count}")
 
     except FileNotFoundError:
-
         print("No habit file found yet.")
+
 if __name__ == "__main__":
     main()
